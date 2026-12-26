@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f1ea;
+  --color-sand: #eae6dc;
+  --color-cream: #faf2d5;
+  --color-ink: #22302e;
+  --color-ink-soft: #4e5b58;
+  --color-ink-muted: #7c847f;
+  --color-terracotta: #bc4736;
+  --color-terracotta-deep: #a53425;
+  --color-navy: #1f3b5c;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-quartz: "Share Tech Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+  }
+}
+
+/* Tactile warm paper grain texture over light surfaces */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* Calligraphic script overlay matching the Figma hero */
+.hero-script {
+  color: #b73222;
+  -webkit-text-stroke: 1.4px #faf3dc;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 14px rgba(24, 15, 12, 0.32),
+    0 0 1px rgba(250, 243, 220, 0.9);
+}
+
+/* 35mm quartz digital camera date stamp */
+.quartz-stamp {
+  font-family: var(--font-quartz);
+  color: #f38f34;
+  letter-spacing: 0.14em;
+  text-shadow:
+    0 0 5px rgba(243, 124, 34, 0.85),
+    0 0 11px rgba(217, 78, 20, 0.45);
+}
+
+/* Subtle warm 35mm analog color grading & halation */
+.film-photo {
+  filter: contrast(0.97) saturate(0.92) sepia(0.08);
+  transition:
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+.group:hover .film-photo {
+  filter: contrast(1.01) saturate(0.98) sepia(0.04);
+}
+
+/* Translucent beige masking tape on the about photo */
+.masking-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(218, 202, 160, 0.88) 0%,
+    rgba(227, 212, 173, 0.94) 50%,
+    rgba(213, 197, 155, 0.86) 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(34, 48, 46, 0.14),
+    inset 0 0 0 1px rgba(255, 252, 240, 0.25);
+  clip-path: polygon(
+    1% 4%,
+    99% 0%,
+    100% 34%,
+    98.5% 66%,
+    100% 97%,
+    0.5% 100%,
+    0% 60%,
+    1.2% 30%
+  );
+}
+
+/* Soundwave bars animation when Suara ombak is active */
+@keyframes wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sound-bar {
+  transform-origin: center;
+  transition: transform 240ms ease;
+}
+
+.sound-bar-active {
+  animation: wave-bar 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sound-bar-active {
+    animation: none;
+  }
+  .film-photo {
+    transition: none;
+  }
+}
