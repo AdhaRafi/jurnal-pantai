@@ -260,7 +260,9 @@ const CSS =
   ".tpf-mark:focus-visible{outline:2px solid #f3efe6;outline-offset:4px}" +
   ".tpf-mark img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}" +
   ".tpf-tag{margin:0;font-family:var(--font-sans,'Poppins',sans-serif);font-weight:600;font-size:clamp(18px,1.85cqw,24px);line-height:1.25;letter-spacing:-0.02em;color:#f3efe6}" +
-  ".tpf-tag span{display:block}.tpf-tag span:last-child{color:#868985}" +
+  ".tpf-tag span{display:block}" +
+  ".tpf-tag span:last-child{display:inline-block;background:linear-gradient(105deg,#7e827d 0%,#7e827d 34%,#faf2d5 48%,#e9b25f 53%,#faf2d5 58%,#7e827d 72%,#7e827d 100%);background-size:260% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:tpf-shine 4.2s cubic-bezier(.4,0,.2,1) infinite}" +
+  "@keyframes tpf-shine{0%{background-position:120% 0;filter:drop-shadow(0 0 0 rgba(250,242,213,0))}45%{filter:drop-shadow(0 0 10px rgba(233,178,95,.36))}55%{filter:drop-shadow(0 0 12px rgba(250,242,213,.42))}100%{background-position:-120% 0;filter:drop-shadow(0 0 0 rgba(250,242,213,0))}}" +
   ".tpf-col{min-width:0}" +
   ".tpf-ct{margin:0 0 14px;font-family:var(--font-sans,'Poppins',sans-serif);font-size:10.5px;line-height:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7e827d}" +
   ".tpf-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}" +
@@ -285,7 +287,7 @@ const CSS =
   ".tpf-stage{min-height:calc(var(--cw) * 1.5)}.tpf-hand{font-size:max(12px,calc(var(--cw) * .105));line-height:1.38;left:8%;right:4%;top:calc(var(--cw) * .16)}" +
   ".tpf-bottom{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:32px;padding:40px 20px 118px}" +
   ".tpf-brand{grid-column:1 / -1;grid-row:auto;min-height:0;gap:22px;order:9}}" +
-  "@media (prefers-reduced-motion: reduce){.tpf-card,.tpf-sticker,.tpf-copy,.tpf-bottom .tpf-col,.tpf-brand,.tpf-a>b::after,.tpf-face{transition:none!important}}"
+  "@media (prefers-reduced-motion: reduce){.tpf-card,.tpf-sticker,.tpf-copy,.tpf-bottom .tpf-col,.tpf-brand,.tpf-a>b::after,.tpf-face{transition:none!important}.tpf-tag span:last-child{animation:none!important;background:none;-webkit-text-fill-color:#faf2d5;color:#faf2d5}}"
 
 function Sketch() {
   return (

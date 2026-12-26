@@ -1,5 +1,5 @@
-import { ArrowDown } from 'lucide-react'
 import { HERO_BANDS } from '../data/journal'
+import ArrowFillButton from './ui/arrow-fill-button'
 
 interface HeroCoverProps {
   onOpenAlbum: () => void
@@ -115,17 +115,11 @@ export function HeroCover({ onOpenAlbum }: HeroCoverProps) {
               <span className="font-mono text-[0.78rem] tracking-[0.18em] text-[#FAF4E6]/90">
                 2026 / 2027
               </span>
-              <button
-                type="button"
+              <ArrowFillButton
+                btnText="Buka album"
+                direction="down"
                 onClick={onOpenAlbum}
-                className="group inline-flex items-center gap-3 rounded-[2px] bg-cream px-6 py-3.5 text-[0.9rem] font-medium tracking-[0.01em] text-ink shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#FFF8DF] active:translate-y-0"
-              >
-                <span>Buka album</span>
-                <ArrowDown
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-1"
-                  strokeWidth={1.8}
-                />
-              </button>
+              />
             </div>
           </div>
         </div>
